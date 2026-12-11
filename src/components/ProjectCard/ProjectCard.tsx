@@ -21,6 +21,7 @@ import maloneStill from "@/assets/projects/multicam/multicam-malone-still.webp";
 import multicamStudio from "@/assets/projects/multicam/MultiCam_1.jpg";
 import northScreen from "@/assets/projects/trading-platforms/38north-screen.png";
 import oracleScreen from "@/assets/projects/trading-platforms/oracle-insights-screen.png";
+import tradelabOverview from "@/assets/projects/trading-platforms/tradelab-overview.png";
 import candles from "@/assets/projects/trading-platforms/trading-platforms_hero.png";
 import styles from "./ProjectCard.module.css";
 
@@ -176,6 +177,13 @@ function Art({
             alt=""
             quality={90}
             sizes="(max-width: 750px) 100vw, 50vw"
+          />
+          <Image
+            className={styles.tradelabScreen}
+            src={tradelabOverview}
+            alt=""
+            quality={90}
+            sizes="(max-width: 750px) 100vw, 55vw"
           />
         </>
       );

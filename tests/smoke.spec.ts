@@ -84,6 +84,36 @@ test("carousel advances, tracks position and loops", async ({ page }) => {
   await expect(bullets.nth(2)).toHaveAttribute("aria-current", "true");
 });
 
+test("trading-platforms includes TradeLab on its card and 4-slide carousel", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const card = page.locator('a[href="/trading-platforms"]');
+  await expect(card).toContainText("TradeLab · 38North · Oracle Insights");
+
+  await page.goto("/trading-platforms");
+  await expect(page.locator("main")).toContainText("TradeLab");
+
+  const carousel = page.getByRole("region", { name: "TradeLab screenshots" });
+  const bullets = carousel.locator('[aria-label^="Go to slide"]');
+  await expect(bullets).toHaveCount(4);
+  await expect(bullets.first()).toHaveAttribute("aria-current", "true");
+
+  for (const image of await carousel.locator("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  }
+
+  await carousel.getByLabel("Next slide").click();
+  await expect(bullets.nth(1)).toHaveAttribute("aria-current", "true");
+  await carousel.getByLabel("Previous slide").click();
+  await expect(bullets.first()).toHaveAttribute("aria-current", "true");
+  await bullets.nth(3).click();
+  await expect(bullets.nth(3)).toHaveAttribute("aria-current", "true");
+});
+
 test("email copies to the clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");

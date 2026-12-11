@@ -433,6 +433,7 @@
   opacity: 1;
 }
 
+.tradelabScreen,
 .northScreen,
 .oracleScreen {
   position: absolute;
@@ -441,27 +442,41 @@
   transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.northScreen {
-  bottom: -18cqw;
+.tradelabScreen {
+  bottom: -16cqw;
   left: 24px;
-  width: 92cqw;
+  width: 88cqw;
   box-shadow:
     0 0 0 1px rgb(242 191 39 / 0.75),
     0 20px 40px -10px #000;
 }
 
+.northScreen {
+  right: -10cqw;
+  bottom: 16cqw;
+  width: 64cqw;
+  opacity: 0.94;
+  box-shadow:
+    0 0 0 1px rgb(242 191 39 / 0.45),
+    0 14px 32px -8px #000;
+}
+
 .oracleScreen {
   right: -16cqw;
-  bottom: 24cqw;
-  width: 56cqw;
-  opacity: 0.92;
+  bottom: 32cqw;
+  width: 46cqw;
+  opacity: 0.85;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.22),
     0 12px 28px -8px #000;
 }
 
-.card:hover .northScreen {
+.card:hover .tradelabScreen {
   transform: translateY(-8px);
+}
+
+.card:hover .northScreen {
+  transform: translate(-6px, -4px);
 }
 
 .card:hover .oracleScreen {
@@ -473,18 +488,28 @@
     min-height: 0;
   }
 
-  .northScreen {
+  .tradelabScreen {
     top: 122px;
     bottom: auto;
     left: 38cqw;
     width: 54cqw;
   }
 
-  .oracleScreen {
-    top: 30px;
-    right: -6cqw;
+  .northScreen {
+    top: 48px;
+    right: -5cqw;
     bottom: auto;
+    left: auto;
     width: 34cqw;
+  }
+
+  .oracleScreen {
+    top: 14px;
+    right: auto;
+    bottom: auto;
+    left: 44cqw;
+    width: 30cqw;
+    opacity: 0.88;
   }
 }
 

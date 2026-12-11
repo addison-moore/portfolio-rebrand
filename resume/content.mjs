@@ -36,7 +36,7 @@ export const projects = {
     name: "Trading platforms",
     links: "addisonmoore.me/trading-platforms",
     summary:
-      "38North identifies arbitrage opportunities and automates strategies across cryptocurrency exchanges; Oracle Insights analyzes prediction markets and configures volatility and arbitrage alerts. Building automated trading systems since 2017.",
+      "TradeLab pairs a quantitative candidate research pipeline with an auditable ledger, risk gates and automated execution; earlier systems include 38North (crypto arbitrage) and Oracle Insights (prediction-market alerting). Building trading systems since 2017.",
   },
 };
 

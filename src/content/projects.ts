@@ -19,6 +19,10 @@ import familyArchiveTree from "@/assets/projects/family-archive/family-archive-t
 import tradingHero from "@/assets/projects/trading-platforms/trading-platforms_hero.png";
 import northLaptop from "@/assets/projects/trading-platforms/38North_laptop.png";
 import oracleLaptop from "@/assets/projects/trading-platforms/oracle-insights_laptop.png";
+import tradelabAnalytics from "@/assets/projects/trading-platforms/tradelab-analytics.png";
+import tradelabOverview from "@/assets/projects/trading-platforms/tradelab-overview.png";
+import tradelabResearch from "@/assets/projects/trading-platforms/tradelab-research.png";
+import tradelabStrategy from "@/assets/projects/trading-platforms/tradelab-strategy.png";
 
 import ayaAdminArrange from "@/assets/projects/freelance/aya-admin-arrange.jpg";
 import ayaAdminGalleries from "@/assets/projects/freelance/aya-admin-galleries.jpg";
@@ -83,6 +87,27 @@ const FAMILY_ARCHIVE_LETTER = {
 const FAMILY_ARCHIVE_PROFILE = {
   image: familyArchiveProfile,
   alt: "A person's profile in FamilyArchive's dark theme, with the media they are tagged in",
+  crisp: true,
+};
+
+const TRADELAB_OVERVIEW = {
+  image: tradelabOverview,
+  alt: "TradeLab strategies overview showing live Net P&L, capital deployed across Alpaca, Robinhood and Kalshi, and 30-day sparklines",
+  crisp: true,
+};
+const TRADELAB_ANALYTICS = {
+  image: tradelabAnalytics,
+  alt: "TradeLab analytics dashboard displaying Cumulative P&L, Period P&L, Capital Deployed and category breakdowns",
+  crisp: true,
+};
+const TRADELAB_STRATEGY = {
+  image: tradelabStrategy,
+  alt: "A TradeLab strategy page for an SPY Iron Condor showing run-state controls, linked candidate and execution metrics",
+  crisp: true,
+};
+const TRADELAB_RESEARCH = {
+  image: tradelabResearch,
+  alt: "TradeLab inefficiency research candidate pipeline showing stage-gate counts and scored strategy candidates",
   crisp: true,
 };
 
@@ -300,7 +325,7 @@ export const projects: Project[] = [
     slug: "trading-platforms",
     title: "Trading Platforms",
     description:
-      "Two proprietary trading platforms for automated crypto arbitrage and negative-risk alerting.",
+      "Three proprietary trading platforms: TradeLab for quantitative research and automated execution, 38North for crypto arbitrage, and Oracle Insights for prediction-market alerting.",
     hero: {
       kind: "banner",
       image: tradingHero,
@@ -309,16 +334,45 @@ export const projects: Project[] = [
     },
     titleOffset: { top: 700, left: -348 },
     card: {
-      kicker: "38North · Oracle Insights",
+      kicker: "TradeLab · 38North · Oracle Insights",
       blurb:
-        "Designed and built for automated arbitrage trading and negative risk notifications.",
+        "Quantitative research, automated execution, crypto arbitrage and prediction-market alerting.",
+    },
+    framing: {
+      data: {
+        card: {
+          kicker: "TradeLab · 38North · Oracle Insights",
+          blurb:
+            "Quantitative research pipelines, analytics dashboards and automated trading systems.",
+        },
+      },
     },
     blocks: [
       {
         kind: "prose",
         title: "Summary",
         paragraphs: [
-          "I built two propietary trading platforms from the ground up. Both platforms make it easy to automate trading and configure alerts.",
+          "I've built three proprietary trading platforms from the ground up — most recently TradeLab, alongside earlier systems for cryptocurrency arbitrage and prediction-market alerting.",
+          "TradeLab is a quantitative research and automated trading platform. It pairs a structured candidate research pipeline — scoring, grading and red-teaming strategy ideas before they ever touch capital — with an execution engine built around an auditable ledger, per-venue risk gates, simulated fills and real-time portfolio analytics.",
+        ],
+      },
+      {
+        kind: "carousel",
+        variant: "single",
+        label: "TradeLab screenshots",
+        images: [
+          TRADELAB_OVERVIEW,
+          TRADELAB_ANALYTICS,
+          TRADELAB_STRATEGY,
+          TRADELAB_RESEARCH,
+        ],
+      },
+      {
+        // Deliberately unlabelled: the original used an empty heading here to
+        // keep this paragraph aligned with the one above.
+        kind: "prose",
+        title: "",
+        paragraphs: [
           "38North is a trading platform for identifying arbitrage opportunities and automating trading strategies between multiple cryptocurrency exchanges. It was originally built to take advantage of the 'Kimchi Premium' between US and South Korean exchanges.",
         ],
       },
@@ -335,7 +389,7 @@ export const projects: Project[] = [
         kind: "prose",
         title: "",
         paragraphs: [
-          "Oracle Insights is and application for analyzing and automating trading on Predictit. It allows for easy configuration of volitility and arbitrage alerts.",
+          "Oracle Insights is an application for analyzing and automating trading on PredictIt. It allows for easy configuration of volatility and arbitrage alerts.",
         ],
       },
       {
@@ -349,10 +403,10 @@ export const projects: Project[] = [
         kind: "stack",
         title: "Stack",
         columns: [
-          ["React", "Typescript", "Emotion"],
-          ["Webpack", "Babel", "Eslint"],
-          ["MongoDB", "Express", "Node.js"],
-          ["NGINX", "JWT", "Google OAuth"],
+          ["Python", "FastAPI", "Rust", "SQLAlchemy"],
+          ["TypeScript", "Next.js", "React", "Node.js"],
+          ["PostgreSQL", "DuckDB", "Polars", "MongoDB"],
+          ["Docker", "Caddy", "Express", "NGINX"],
         ],
       },
     ],

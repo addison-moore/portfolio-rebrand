@@ -20,7 +20,9 @@ import tradingHero from "@/assets/projects/trading-platforms/trading-platforms_h
 import northLaptop from "@/assets/projects/trading-platforms/38North_laptop.png";
 import oracleLaptop from "@/assets/projects/trading-platforms/oracle-insights_laptop.png";
 import tradelabAnalytics from "@/assets/projects/trading-platforms/tradelab-analytics.png";
+import tradelabMonitoring from "@/assets/projects/trading-platforms/tradelab-monitoring.png";
 import tradelabOverview from "@/assets/projects/trading-platforms/tradelab-overview.png";
+import tradelabPositions from "@/assets/projects/trading-platforms/tradelab-positions.png";
 import tradelabResearch from "@/assets/projects/trading-platforms/tradelab-research.png";
 import tradelabStrategy from "@/assets/projects/trading-platforms/tradelab-strategy.png";
 
@@ -92,22 +94,32 @@ const FAMILY_ARCHIVE_PROFILE = {
 
 const TRADELAB_OVERVIEW = {
   image: tradelabOverview,
-  alt: "TradeLab strategies overview showing live Net P&L, capital deployed across Alpaca, Robinhood and Kalshi, and 30-day sparklines",
+  alt: "TradeLab strategies overview with simulated Net P&L, capital deployed across Alpaca, Robinhood and Kalshi, and a table of strategies with 30-day sparklines",
   crisp: true,
 };
 const TRADELAB_ANALYTICS = {
   image: tradelabAnalytics,
-  alt: "TradeLab analytics dashboard displaying Cumulative P&L, Period P&L, Capital Deployed and category breakdowns",
+  alt: "TradeLab analytics dashboard with cards for ROI, win rate and fees above charts of cumulative P&L, daily P&L and capital deployed",
   crisp: true,
 };
 const TRADELAB_STRATEGY = {
   image: tradelabStrategy,
-  alt: "A TradeLab strategy page for an SPY Iron Condor showing run-state controls, linked candidate and execution metrics",
+  alt: "A TradeLab strategy page for a large-cap momentum strategy, with run-state controls, execution metrics and a P&L chart",
+  crisp: true,
+};
+const TRADELAB_POSITIONS = {
+  image: tradelabPositions,
+  alt: "TradeLab positions page listing stocks, ETFs, multi-leg options spreads and an event contract, each with its unrealized P&L",
   crisp: true,
 };
 const TRADELAB_RESEARCH = {
   image: tradelabResearch,
   alt: "TradeLab inefficiency research candidate pipeline showing stage-gate counts and scored strategy candidates",
+  crisp: true,
+};
+const TRADELAB_MONITORING = {
+  image: tradelabMonitoring,
+  alt: "TradeLab monitoring page showing host resources and the health, CPU and memory of each trading service",
   crisp: true,
 };
 
@@ -353,7 +365,8 @@ export const projects: Project[] = [
         title: "Summary",
         paragraphs: [
           "I've built three proprietary trading platforms from the ground up — most recently TradeLab, alongside earlier systems for cryptocurrency arbitrage and prediction-market alerting.",
-          "TradeLab is a quantitative research and automated trading platform. It pairs a structured candidate research pipeline — scoring, grading and red-teaming strategy ideas before they ever touch capital — with an execution engine built around an auditable ledger, per-venue risk gates, simulated fills and real-time portfolio analytics.",
+          "TradeLab is a quantitative research and automated trading platform for stocks, options and prediction markets. Strategy ideas are scored, graded and red-teamed in a structured research pipeline, backtested against recorded market data, then run in simulation, on paper or live.",
+          "The execution engine is built around an auditable ledger. Every order passes per-venue risk gates, and the ledger is reconciled against each venue every two minutes. A real-time dashboard covers positions, P&L analytics and trading controls, and monitors the services and data feeds behind them. The screenshots below use simulated data.",
         ],
       },
       {
@@ -364,7 +377,9 @@ export const projects: Project[] = [
           TRADELAB_OVERVIEW,
           TRADELAB_ANALYTICS,
           TRADELAB_STRATEGY,
+          TRADELAB_POSITIONS,
           TRADELAB_RESEARCH,
+          TRADELAB_MONITORING,
         ],
       },
       {

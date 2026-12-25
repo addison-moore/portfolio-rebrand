@@ -84,7 +84,7 @@ test("carousel advances, tracks position and loops", async ({ page }) => {
   await expect(bullets.nth(2)).toHaveAttribute("aria-current", "true");
 });
 
-test("trading-platforms includes TradeLab on its card and 4-slide carousel", async ({
+test("trading-platforms includes TradeLab on its card and 6-slide carousel", async ({
   page,
 }) => {
   await page.goto("/");
@@ -96,7 +96,7 @@ test("trading-platforms includes TradeLab on its card and 4-slide carousel", asy
 
   const carousel = page.getByRole("region", { name: "TradeLab screenshots" });
   const bullets = carousel.locator('[aria-label^="Go to slide"]');
-  await expect(bullets).toHaveCount(4);
+  await expect(bullets).toHaveCount(6);
   await expect(bullets.first()).toHaveAttribute("aria-current", "true");
 
   for (const image of await carousel.locator("img").all()) {
